@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anomalous Coffee Machine</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- AUTHENTICATION SCREEN: Handles Login and Registration forms -->
+<div id="auth-screen" class="screen">
+<div class="auth-box">
+<button id="auth-theme-toggle" class="theme-toggle" title="Toggle theme">
+<span class="icon-moon theme-icon">&#9790;</span>
+<span class="icon-sun theme-icon">&#9728;</span>
+</button>
+<h1>&#9883; Anomalous Coffee Machine &#9883;</h1>
+<p class="subtitle">Enter to access anomalies</p>
+<div class="auth-tabs">
+<button class="tab-btn active" data-tab="login">Login</button>
+<button class="tab-btn" data-tab="register">Register</button>
+</div>
+<form id="login-form" class="auth-form">
+<input type="text" id="login-username" placeholder="Username" required autocomplete="off">
+<input type="password" id="login-password" placeholder="Password" required>
+<button type="submit" class="btn-primary">Login</button>
+</form>
+<form id="register-form" class="auth-form hidden">
+<input type="text" id="reg-username" placeholder="Username" required autocomplete="off">
+<input type="password" id="reg-password" placeholder="Password" required>
+<button type="submit" class="btn-primary">Register</button>
+</form>
+<p id="auth-error" class="error-msg hidden"></p>
+</div>
+</div>
+
+<!-- COFFEE MACHINE APPLICATION SCREEN -->
+<div id="machine-screen" class="screen hidden">
+<!-- Header bar containing hints, username display, theme toggle, and logout button -->
+<header class="top-bar">
+<div class="top-bar-left">
+<button id="hint-btn" class="hint-btn" title="Get a hint">?</button>
+<span id="user-display"></span>
+</div>
+<div class="top-bar-right">
+<button id="logout-btn" class="btn-small">Logout</button>
+<button id="machine-theme-toggle" class="theme-toggle" title="Toggle theme">
+<span class="icon-moon theme-icon">&#9790;</span>
+<span class="icon-sun theme-icon">&#9728;</span>
+</button>
+</div>
+</header>
+
+<!-- Main machine container representing a physical anomalous vending machine -->
+<div class="machine-layout">
+<div class="machine">
+<div class="machine-inner">
+      <!-- Decorative screws on the machine body corners -->
+      <div class="machine-screw screw-tl"></div>
+      <div class="machine-screw screw-tr"></div>
+      <div class="machine-screw screw-bl"></div>
+      <div class="machine-screw screw-br"></div>
+
+      <!-- Anomaly Machine status header plate -->
+      <div class="machine-header">
+        <span class="machine-title">ANOMALY-9000</span>
+        <span class="machine-status">ONLINE</span>
+      </div>
+
+      <!-- Upper panel: CRT screen styled LED terminal for system text and feedback -->
+      <div class="machine-panel machine-panel-upper">
+        <div class="led-screen">
+          <div class="led-scanlines"></div>
+          <div id="led-text" class="led-text">_</div>
+          <div id="led-status" class="led-status">PRESS KEYBOARD</div>
+        </div>
+      </div>
+
+      <!-- Controls panel: main button to open virtual typewriter keyboard -->
+      <div class="machine-panel machine-panel-controls">
+        <div class="machine-controls">
+          <button id="keyboard-btn" class="keyboard-btn" title="Open keyboard">
+            <svg class="keyboard-icon" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg">
+              <path d="M64 128C46.3 128 32 142.3 32 160V352C32 369.7 46.3 384 64 384H512C529.7 384 544 369.7 544 352V160C544 142.3 529.7 128 512 128H64ZM0 160C0 124.7 28.7 96 64 96H512C547.3 96 576 124.7 576 160V352C576 387.3 547.3 416 512 416H64C28.7 416 0 387.3 0 352V160ZM112 224C112 215.2 119.2 208 128 208H144C152.8 208 160 215.2 160 224V240C160 248.8 152.8 256 144 256H128C119.2 256 112 248.8 112 240V224ZM208 224C208 215.2 215.2 208 224 208H240C248.8 208 256 215.2 256 224V240C256 248.8 248.8 256 240 256H224C215.2 256 208 248.8 208 240V224ZM304 224C304 215.2 311.2 208 320 208H336C344.8 208 352 215.2 352 224V240C352 248.8 344.8 256 336 256H320C311.2 256 304 248.8 304 240V224ZM400 224C400 215.2 407.2 208 416 208H432C440.8 208 448 215.2 448 224V240C448 248.8 440.8 256 432 256H416C407.2 256 400 248.8 400 240V224ZM112 304C112 295.2 119.2 288 128 288H144C152.8 288 160 295.2 160 304V320C160 328.8 152.8 336 144 336H128C119.2 336 112 328.8 112 320V304ZM400 304C400 295.2 407.2 288 416 288H432C440.8 288 448 295.2 448 304V320C448 328.8 440.8 336 432 336H416C407.2 336 400 328.8 400 320V304ZM208 304C208 295.2 215.2 288 224 288H352C360.8 288 368 295.2 368 304V320C368 328.8 360.8 336 352 336H224C215.2 336 208 328.8 208 320V304Z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="machine-panel-label">ENTER ANOMALY NAME</div>
+      </div>
+
+      <!-- Nozzle / dispenser area where the liquids flow out -->
+      <div class="machine-nozzle">
+        <div class="nozzle-pipe"></div>
+        <div class="dispenser-slot">
+          <div id="dispenser-glow" class="dispenser-glow"></div>
+        </div>
+      </div>
+
+      <!-- Cup tray compartment at the bottom where the cups drop, fill, and grid drains waste -->
+      <div class="machine-tray">
+        <div class="tray-opening"></div>
+        <div class="tray-interior">
+          <div id="cup-zone" class="cup-zone hidden">
+            <div class="cup">
+              <div id="cup-fill" class="cup-fill"></div>
+            </div>
+            <div class="cup-info">
+              <span id="cup-name" class="cup-name"></span>
+              <span id="cup-category" class="cup-category"></span>
+            </div>
+          </div>
+        </div>
+        <div class="tray-drip-grid">
+          <div class="drip-hole"></div>
+          <div class="drip-hole"></div>
+          <div class="drip-hole"></div>
+          <div class="drip-hole"></div>
+          <div class="drip-hole"></div>
+          <div class="drip-hole"></div>
+          <div class="drip-hole"></div>
+          <div class="drip-hole"></div>
+          <div class="drip-hole"></div>
+          <div class="drip-hole"></div>
+          <div class="drip-hole"></div>
+          <div class="drip-hole"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- ALMANAC SIDE DRAW-OUT DRAWER: Displays user discoveries and achievements -->
+<div id="book-tab" class="book-tab">
+<span class="book-tab-text">ALMANAC</span>
+</div>
+
+  <div id="book-panel" class="book-panel">
+    <div class="book-panel-inner">
+      <div class="book-panel-header">
+<span class="book-panel-title">Discovered</span>
+<span id="inv-count" class="inv-count">0</span>
+<span id="total-count" class="total-count">/ 100</span>
+        <button id="book-close-btn" class="book-close-btn">&times;</button>
+      </div>
+<div id="book-pages" class="book-pages">
+<p class="empty-msg">Empty...</p>
+</div>
+<div class="book-nav">
+<button id="book-prev" class="book-nav-btn" disabled>&#8592;</button>
+<span id="book-page-ind" class="book-page-ind">1 / 1</span>
+<button id="book-next" class="book-nav-btn">&#8594;</button>
+</div>
+<div class="book-achievements">
+<div class="book-ach-title">Досягнення</div>
+<div id="ach-grid" class="ach-grid"></div>
+</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST ALERTS: Displaying dynamic notifications -->
+<div id="hint-toast" class="hint-toast hidden">
+<span id="hint-toast-text"></span>
+</div>
+
+<div id="ach-toast" class="ach-toast hidden">
+<span class="ach-toast-icon">&#9733;</span>
+<span id="ach-toast-text"></span>
+</div>
+
+<!-- KEYBOARD DIALOG: Custom virtual Cyrillic keyboard modal interface -->
+<div id="keyboard-modal" class="modal-overlay hidden">
+<div class="keyboard-modal-content">
+<div class="keyboard-modal-header">
+<span>Enter drink name</span>
+<button id="keyboard-modal-close" class="btn-x">&times;</button>
+</div>
+<div class="keyboard-input-row">
+<div id="typed-display" class="typed-display"></div>
+<span id="typed-cursor" class="typed-cursor">|</span>
+</div>
+<div class="virtual-keyboard">
+<div class="kb-row">
+<button class="kb-key" data-char="Й">Й</button>
+<button class="kb-key" data-char="Ц">Ц</button>
+<button class="kb-key" data-char="У">У</button>
+<button class="kb-key" data-char="К">К</button>
+<button class="kb-key" data-char="Е">Е</button>
+<button class="kb-key" data-char="Н">Н</button>
+<button class="kb-key" data-char="Г">Г</button>
+<button class="kb-key" data-char="Ш">Ш</button>
+<button class="kb-key" data-char="Щ">Щ</button>
+<button class="kb-key" data-char="З">З</button>
+<button class="kb-key" data-char="Х">Х</button>
+<button class="kb-key" data-char="Ї">Ї</button>
+</div>
+<div class="kb-row">
+<button class="kb-key" data-char="Ф">Ф</button>
+<button class="kb-key" data-char="І">І</button>
+<button class="kb-key" data-char="В">В</button>
+<button class="kb-key" data-char="А">А</button>
+<button class="kb-key" data-char="П">П</button>
+<button class="kb-key" data-char="Р">Р</button>
+<button class="kb-key" data-char="О">О</button>
+<button class="kb-key" data-char="Л">Л</button>
+<button class="kb-key" data-char="Д">Д</button>
+<button class="kb-key" data-char="Ж">Ж</button>
+<button class="kb-key" data-char="Є">Є</button>
+</div>
+<div class="kb-row">
+<button class="kb-key" data-char="Я">Я</button>
+<button class="kb-key" data-char="Ч">Ч</button>
+<button class="kb-key" data-char="С">С</button>
+<button class="kb-key" data-char="М">М</button>
+<button class="kb-key" data-char="И">И</button>
+<button class="kb-key" data-char="Т">Т</button>
+<button class="kb-key" data-char="Ь">Ь</button>
+<button class="kb-key" data-char="Б">Б</button>
+<button class="kb-key" data-char="Ю">Ю</button>
+<button class="kb-key kb-key-space" data-char=" ">ПРОБІЛ</button>
+</div>
+<div class="kb-row kb-row-actions">
+<button class="kb-key kb-key-back" data-action="back">&#9003;</button>
+<button class="kb-key kb-key-clear" data-action="clear">CLEAR</button>
+<button class="kb-key kb-key-submit" data-action="submit">POUR &#9748;</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- RESULTS MODAL: Details of the poured substance fact details -->
+<div id="modal-overlay" class="modal-overlay hidden">
+<div class="modal">
+        <div id="modal-icon" class="modal-icon">&#9748;</div>
+        <h2 id="modal-title"></h2>
+        <div id="modal-category" class="modal-category"></div>
+        <p id="modal-fact" class="modal-fact"></p>
+<p id="modal-duplicate" class="modal-duplicate hidden">You already discovered this anomaly!</p>
+<button id="modal-close" class="btn-primary">Close</button>
+</div>
+</div>
+
+<!-- BREWING OVERLAY: Loading step overlay simulating machine brewing drink steps -->
+<div id="brew-overlay" class="brew-overlay hidden">
+<div class="brew-content">
+<div class="brew-spinner"></div>
+<div id="brew-step-text" class="brew-step-text">Ініціалізація...</div>
+<div class="brew-progress">
+<div id="brew-progress-bar" class="brew-progress-bar"></div>
+</div>
+</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Maven
+target/
+*.releaseBackup
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IDEs and Editors
+.idea/
+*.iml
+*.iws
+.classpath
+.project
+.settings/
+.factorypath
+.recommenders/
+
+# Databases and Local Data
+data/
+*.db
+*.mv.db
+*.trace.db
+
+# Log files
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
